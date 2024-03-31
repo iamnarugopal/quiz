@@ -2,7 +2,7 @@ import connect from "@/db/db";
 import Question from "@/db/models/Question";
 import Option from "@/db/models/Option";
 
-export async function GET(request) {
+export async function GET(request: Request) {
   try {
     await connect();
     const options = await Option.find().populate();

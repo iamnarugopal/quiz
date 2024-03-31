@@ -5,9 +5,9 @@ const { Schema } = mongoose;
 const OptionSchema = new Schema(
   {
     question_id: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       required: true,
-      ref: "questions",
+      ref: "Question",
     },
     option_value: {
       type: String,
