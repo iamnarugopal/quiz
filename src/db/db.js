@@ -1,12 +1,12 @@
-// db.js
+import mongoose from "mongoose";
 
-import mysql from "mysql2";
+const connect = async () => {
+  try {
+    await mongoose.connect(process.env.MONGODB_URL);
+    console.log('Mongo Connection successfully');
+  } catch (err) {
+    throw new Error("Error in connecting to mongodb");
+  }
+};
 
-const connection = mysql.createConnection({
-  host: "localhost",
-  user: "u298102648_imfunquiz",
-  password: "uFec>t^9Xv;",
-  database: "u298102648_funquiz_db",
-});
-
-export default connection;
+export default connect;
