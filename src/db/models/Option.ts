@@ -1,30 +1,27 @@
-import mongoose from "mongoose";
+import mongoose, { Document, Schema, model, models } from "mongoose";
 
-const { Schema } = mongoose;
+export interface OptionType extends Document {
+  question_id: string;
+  option_value: string;
+}
 
-const OptionSchema = new Schema(
+const OptionSchema: Schema = new Schema(
   {
     question_id: {
       type: Schema.Types.ObjectId,
       required: true,
       ref: "Question",
     },
-    option_value: {
-      type: String,
-      required: true,
-    },
+    option_value: [
+      {
+        type: String,
+        required: true,
+      },
+    ],
   },
   { timestamps: true }
 );
 
-// let Option;
-// try {
-//   Option = mongoose.model.Option;
-// } catch (err) {
-//   Option = mongoose.model("Option", OptionSchema);
-// }
+const Option = models.Option || model<OptionType>("Option", OptionSchema);
 
-// export default Option;
-
-const Option = mongoose.model.Option || mongoose.model("Option", OptionSchema);
-export default Option
+export default Option;
