@@ -1,11 +1,11 @@
-import mongoose, { Document, Schema, model, models } from "mongoose";
+import { Schema, model, models } from "mongoose";
 
-export interface QuestionType extends Document {
+export interface QuestionType {
   question: string;
   question_for_friend: string;
 }
 
-const QuestionSchema: Schema = new Schema(
+const QuestionSchema = new Schema<QuestionType>(
   {
     question: {
       type: String,

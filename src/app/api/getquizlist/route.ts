@@ -1,18 +1,22 @@
-import connect from "@/db/db";
-import Question from "@/db/models/Question";
+import dbConnect from "@/db/db";
 import Option from "@/db/models/Option";
 
 export async function GET(request: Request) {
   try {
-    await connect();
-    const options = await Option.find().populate();
+    await dbConnect();
+    const options = await Option.find().populate('question_id');
     const resData = {
-      data: options,
+      // data: options,
       status: 1,
       message: "success",
     };
     return Response.json(resData);
-  } catch (err) {
-    return Response.json("Error in fetching questions" + err, { status: 500 });
+  } catch (err: any) {
+    const resData = {
+      status: 0,
+      message: err,
+    };
+    console.log(err);
+    return Response.json(resData, { status: 500 });
   }
 }

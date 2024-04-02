@@ -4,10 +4,7 @@ import Option from "@/db/models/Option";
 export async function GET(request: Request) {
   try {
     await dbConnect();
-    const options = await Option.find().populate("question_id", [
-      "question",
-      "question_for_friend",
-    ]);
+    const options = await Option.find();
     const resData = {
       data: options,
       status: 1,
@@ -27,9 +24,8 @@ export async function POST(request: Request) {
   try {
     await dbConnect();
     const body = await request.json();
-    // const newOption = new Option(body);
-    const { question_id, option_value } = body; // Destructuring the request body
-    const newOption = new Option({ question_id, option_value }); // Creating a new instance of Option
+    const { question_id, option_value } = body;
+    const newOption = new Option({ question_id, option_value });
 
     await newOption.save();
     const resData = {
