@@ -24,8 +24,13 @@ export async function POST(request: Request) {
   try {
     await dbConnect();
     const body = await request.json();
-    const { question_id, option_value } = body;
-    const newOption = new Option({ question_id, option_value });
+    const { question_id, option_values } = body;
+    const newOption = new Option({
+      question_id,
+      option_values: option_values.map((option_value: string) => ({
+        option_value,
+      })),
+    });
 
     await newOption.save();
     const resData = {

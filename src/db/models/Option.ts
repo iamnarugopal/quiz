@@ -1,9 +1,23 @@
 import { Schema, model, models, Types } from "mongoose";
 
-export interface OptionType {
-  question_id: Types.ObjectId;
+export interface OptionItemType {
   option_value: string;
 }
+
+export interface OptionType {
+  question_id: Types.ObjectId;
+  option_values: OptionItemType[];
+}
+
+const OptionItemSchema = new Schema<OptionItemType>(
+  {
+    option_value: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true }
+);
 
 const OptionSchema = new Schema<OptionType>(
   {
@@ -12,10 +26,12 @@ const OptionSchema = new Schema<OptionType>(
       required: true,
       ref: "Question",
     },
-    option_value: {
-      type: String,
-      required: true,
-    },
+    option_values: [
+      {
+        type: OptionItemSchema,
+        required: true,
+      },
+    ],
   },
   { timestamps: true }
 );
