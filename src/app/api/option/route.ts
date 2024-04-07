@@ -1,7 +1,7 @@
 import dbConnect from "@/db/db";
 import Option from "@/db/models/Option";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     await dbConnect();
     const options = await Option.find();
@@ -10,7 +10,7 @@ export async function GET(request: Request) {
       status: 1,
       message: "success",
     };
-    return Response.json(resData);
+    return Response.json(resData, { status: 200 });
   } catch (err: any) {
     const resData = {
       status: 0,

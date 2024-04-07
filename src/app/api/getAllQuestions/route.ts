@@ -1,24 +1,10 @@
 import dbConnect from "@/db/db";
-// import Question from "@/db/models/Question";
 import Option from "@/db/models/Option";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     await dbConnect();
-    // const dataList = await Question.find().populate("options");
-
-    // const dataList = await Question.aggregate([
-    //   {
-    //     $lookup: {
-    //       from: 'options',
-    //       localField: '_id',
-    //       foreignField: 'question_id',
-    //       as: 'options',
-    //     },
-    //   },
-    // ]);
-
-    const dataList = await Option.find().populate("question_id");
+    const dataList = await Option.find().populate('question_id');
     const resData = {
       data: dataList,
       status: 1,

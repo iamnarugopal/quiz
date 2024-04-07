@@ -1,44 +1,17 @@
 import dbConnect from "@/db/db";
-import Option from "@/db/models/Option";
-
-export async function GET(request: Request) {
-  try {
-    await dbConnect();
-    const options = await Option.find();
-    const resData = {
-      data: options,
-      status: 1,
-      message: "success",
-    };
-    return Response.json(resData);
-  } catch (err: any) {
-    const resData = {
-      status: 0,
-      message: err,
-    };
-    return Response.json(resData, { status: 500 });
-  }
-}
+import Quiz from "@/db/models/Quiz";
 
 export async function POST(request: Request) {
   try {
     await dbConnect();
     const body = await request.json();
-    const { question_id, option_values } = body;
-    const newOption = new Option({
-      question_id,
-      option_values: option_values.map((option_value: string) => ({
-        option_value,
-      })),
-    });
-
-    await newOption.save();
+    const newQuiz = new Quiz(body);
+    await newQuiz.save();
     const resData = {
-      data: newOption,
+      data: newQuiz,
       status: 1,
-      message: "Option is created",
+      message: "Quiz is created",
     };
-
     return Response.json(resData, { status: 200 });
   } catch (err) {
     const resData = {

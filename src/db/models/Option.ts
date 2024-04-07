@@ -36,6 +36,9 @@ const OptionSchema = new Schema<OptionType>(
   { timestamps: true }
 );
 
+const OptionItem =
+  models.OptionItem || model<OptionItemType>("OptionItem", OptionItemSchema);
 const Option = models.Option || model<OptionType>("Option", OptionSchema);
 
+export { OptionItem };
 export default Option;

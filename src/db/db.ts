@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import { connect } from "mongoose";
 
 const connection: { isConnected?: number } = {};
 
@@ -7,7 +7,7 @@ const dbConnect = async () => {
     if (connection.isConnected) {
       return;
     }
-    const db = await mongoose.connect(process.env.MONGODB_URI!);
+    const db = await connect(process.env.MONGODB_URI!);
     connection.isConnected = db.connections[0].readyState;
   } catch (err) {
     throw new Error("Error in connecting to mongodb");

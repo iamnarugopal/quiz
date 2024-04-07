@@ -1,8 +1,8 @@
 import { Schema, model, models, Types } from "mongoose";
 
 export interface QuizItemType {
-  ques_id: Types.ObjectId;
-  ans_id: Types.ObjectId;
+  question_id: Types.ObjectId;
+  answer_id: Types.ObjectId;
 }
 
 export interface QuizType {
@@ -12,15 +12,15 @@ export interface QuizType {
 
 const QuizItemSchema = new Schema<QuizItemType>(
   {
-    ques_id: {
+    question_id: {
       type: Schema.Types.ObjectId,
       required: true,
       ref: "Question",
     },
-    ans_id: {
+    answer_id: {
       type: Schema.Types.ObjectId,
       required: true,
-      ref: "Option",
+      ref: "OptionItem",
     },
   },
   { timestamps: true }
@@ -32,16 +32,12 @@ const QuizSchema = new Schema<QuizType>(
       type: String,
       required: true,
     },
-    questionValues: [
-      {
-        type: QuizItemSchema,
-        required: true,
-      },
-    ],
+    questionValues: [QuizItemSchema],
   },
   { timestamps: true }
 );
 
-const Option = models.Option || model<QuizType>("Option", QuizSchema);
 
-export default Option;
+const Quiz = models.Quiz || model<QuizType>("Quiz", QuizSchema);
+
+export default Quiz;
