@@ -1,26 +1,20 @@
 import { Schema, model, models, Types } from "mongoose";
 
-export interface QuizItemType {
-  question_id: Types.ObjectId;
-  answer_id: Types.ObjectId;
+export interface OptionType {
+  option: String;
 }
 
 export interface QuizType {
-  name: String;
-  questionValues: QuizItemType[];
+  question: String;
+  question_for_friend: String;
+  options: OptionType[];
 }
 
-const QuizItemSchema = new Schema<QuizItemType>(
+const OptionSchema = new Schema<OptionType>(
   {
-    question_id: {
-      type: Schema.Types.ObjectId,
+    option: {
+      type: String,
       required: true,
-      ref: "Question",
-    },
-    answer_id: {
-      type: Schema.Types.ObjectId,
-      required: true,
-      ref: "OptionItem",
     },
   },
   { timestamps: true }
@@ -28,15 +22,18 @@ const QuizItemSchema = new Schema<QuizItemType>(
 
 const QuizSchema = new Schema<QuizType>(
   {
-    name: {
+    question: {
       type: String,
       required: true,
     },
-    questionValues: [QuizItemSchema],
+    question_for_friend: {
+      type: String,
+      required: true,
+    },
+    options: [OptionSchema],
   },
   { timestamps: true }
 );
-
 
 const Quiz = models.Quiz || model<QuizType>("Quiz", QuizSchema);
 

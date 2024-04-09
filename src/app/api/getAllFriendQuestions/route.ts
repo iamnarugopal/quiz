@@ -8,8 +8,9 @@ export async function GET(request: NextRequest) {
     const url = request.nextUrl;
     const searchParams = url.searchParams;
     const quiz_id = searchParams.get("quiz_id");
-    const dataList = await Quiz.find({ _id: quiz_id });
-    console.log(dataList);
+    const dataList = await Quiz.findById(quiz_id).populate(
+      "questionValues.question_id questionValues.answer_id"
+    );
     const resData = {
       data: dataList,
       status: 1,
