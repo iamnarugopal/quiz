@@ -4,7 +4,7 @@ export interface OptionType {
   option: String;
 }
 
-export interface QuizType {
+export interface QuestionType {
   question: String;
   question_for_friend: String;
   options: OptionType[];
@@ -20,7 +20,7 @@ const OptionSchema = new Schema<OptionType>(
   { timestamps: true }
 );
 
-const QuizSchema = new Schema<QuizType>(
+const QuestionSchema = new Schema<QuestionType>(
   {
     question: {
       type: String,
@@ -35,6 +35,6 @@ const QuizSchema = new Schema<QuizType>(
   { timestamps: true }
 );
 
-const Quiz = models.Quiz || model<QuizType>("Quiz", QuizSchema);
+const Question = models.Question || model<QuestionType>("Question", QuestionSchema);
 
-export default Quiz;
+export default Question;

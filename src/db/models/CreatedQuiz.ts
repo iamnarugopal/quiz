@@ -2,7 +2,7 @@ import { Schema, model, models, Types } from "mongoose";
 
 export interface QuizValuesType {
   question_id: Types.ObjectId;
-  answer_id: Types.ObjectId;
+  selected_option_id: Types.ObjectId;
 }
 
 export interface CreateQuizType {
@@ -10,7 +10,7 @@ export interface CreateQuizType {
   questionValues: QuizValuesType[];
 }
 
-const QuizSchema = new Schema<CreateQuizType>(
+const CreatedQuizSchema = new Schema<CreateQuizType>(
   {
     name: {
       type: String,
@@ -21,12 +21,12 @@ const QuizSchema = new Schema<CreateQuizType>(
         question_id: {
           type: Schema.Types.ObjectId,
           required: true,
-          ref: "Quiz",
+          ref: "Question",
         },
-        answer_id: {
+        selected_option_id: {
           type: Schema.Types.ObjectId,
           required: true,
-          ref: "Quiz.options",
+          ref: "Question.options",
         },
       },
     ],
@@ -34,6 +34,6 @@ const QuizSchema = new Schema<CreateQuizType>(
   { timestamps: true }
 );
 
-const CreateQuiz = models.CreateQuiz || model<CreateQuizType>("CreateQuiz", QuizSchema);
+const CreatedQuiz = models.CreatedQuiz || model<CreateQuizType>("CreatedQuiz", CreatedQuizSchema);
 
-export default CreateQuiz;
+export default CreatedQuiz;
