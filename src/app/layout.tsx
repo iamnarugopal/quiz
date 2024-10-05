@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
 import { ThemeProvider } from "@/components/provider/ThemeProvider";
-import "./globals.css";
+import "@/styles/globals.css";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
@@ -26,11 +24,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex flex-col min-h-svh">
-            <Header />
-            <main className="grow bg-slate-200">{children}</main>
-            <Footer />
-          </div>
+          {children}
         </ThemeProvider>
       </body>
     </html>
