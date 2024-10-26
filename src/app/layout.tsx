@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
-import { ThemeProvider } from "@/components/provider/ThemeProvider";
 import "@/styles/globals.css";
 
 const outfit = Outfit({ subsets: ["latin"] });
@@ -17,16 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={outfit.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+      <body className={outfit.className}>{children}</body>
     </html>
   );
 }
