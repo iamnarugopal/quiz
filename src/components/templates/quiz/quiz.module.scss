@@ -1,0 +1,43 @@
+.ul_div {
+  ul {
+    li {
+      align-items: baseline;
+      display: flex;
+      gap: 10px;
+
+      span {
+        background-color: #eee;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+        height: 10px;
+        text-align: center;
+        width: 10px;
+      }
+      p {
+        flex-grow: 1;
+        font-weight: 500;
+        letter-spacing: 1px;
+      }
+
+      &:first-child span {
+        background-color: #7d3865;
+      }
+      &:nth-child(2) span {
+        background-color: #c1a7b0;
+      }
+      &:nth-child(3) span {
+        background-color: #f8b703;
+      }
+      &:nth-child(4) span {
+        background-color: #949217;
+      }
+      &:nth-child(5) span {
+        background-color: #0fa2a9;
+      }
+      &:nth-child(6) span {
+        background-color: #d7743b;
+      }
+    }
+  }
+}
