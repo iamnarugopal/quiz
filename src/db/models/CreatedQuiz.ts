@@ -1,22 +1,22 @@
-import { Schema, model, models, Types } from "mongoose";
+import { Schema, model, models } from "mongoose";
 
 export interface QuizValuesType {
-  question_id: Types.ObjectId;
-  selected_option_id: Types.ObjectId;
+  question_id: Schema.Types.ObjectId;
+  selected_option_id: Schema.Types.ObjectId;
 }
 
 export interface CreateQuizType {
-  name: String;
-  questionValues: QuizValuesType[];
+  creator_name: String;
+  question_values: QuizValuesType[];
 }
 
 const CreatedQuizSchema = new Schema<CreateQuizType>(
   {
-    name: {
+    creator_name: {
       type: String,
       required: true,
     },
-    questionValues: [
+    question_values: [
       {
         question_id: {
           type: Schema.Types.ObjectId,
@@ -26,7 +26,7 @@ const CreatedQuizSchema = new Schema<CreateQuizType>(
         selected_option_id: {
           type: Schema.Types.ObjectId,
           required: true,
-          ref: "Question.options",
+          ref: "Option",
         },
       },
     ],

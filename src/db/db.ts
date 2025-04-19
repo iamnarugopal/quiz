@@ -9,6 +9,7 @@ const dbConnect = async () => {
     }
     const db = await connect(process.env.MONGODB_URI!);
     connection.isConnected = db.connections[0].readyState;
+    console.log('-------- Database connected --------');
   } catch (err) {
     throw new Error("Error in connecting to mongodb");
   }

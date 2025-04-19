@@ -1,19 +1,19 @@
 import { Schema, model, models, Types } from "mongoose";
 
 export interface QuizValuesType {
-  question_id: Types.ObjectId;
-  selected_option_id: Types.ObjectId;
+  question_id: Schema.Types.ObjectId;
+  selected_option_id: Schema.Types.ObjectId;
 }
 
 export interface SubmittedQuizType {
-  name: String;
-  quiz_id: Types.ObjectId;
-  questionValues: QuizValuesType[];
+  participant_name: String;
+  quiz_id: Schema.Types.ObjectId;
+  question_values: QuizValuesType[];
 }
 
 const SubmittedQuizSchema = new Schema<SubmittedQuizType>(
   {
-    name: {
+    participant_name: {
       type: String,
       required: true,
     },
@@ -22,7 +22,7 @@ const SubmittedQuizSchema = new Schema<SubmittedQuizType>(
       required: true,
       ref: "CreatedQuiz",
     },
-    questionValues: [
+    question_values: [
       {
         question_id: {
           type: Schema.Types.ObjectId,
@@ -32,7 +32,7 @@ const SubmittedQuizSchema = new Schema<SubmittedQuizType>(
         selected_option_id: {
           type: Schema.Types.ObjectId,
           required: true,
-          ref: "Question.options",
+          ref: "Option",
         },
       },
     ],

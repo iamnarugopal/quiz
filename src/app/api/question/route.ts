@@ -1,5 +1,6 @@
 import dbConnect from "@/db/db";
 import Question from "@/db/models/Question";
+import Option from "@/db/models/Option";
 
 export async function GET(request: Request) {
   try {
@@ -24,17 +25,25 @@ export async function POST(request: Request) {
   try {
     await dbConnect();
     const body = await request.json();
-    const { question, question_for_friend, options } = body;
-    let optionsList = options.map((option: string) => ({
-      option,
-    }));
+    const { question, question_for_participant, options } = body;
     const newQuestion = new Question({
       question,
-      question_for_friend,
-      options: optionsList,
+      question_for_participant,
     });
-
     await newQuestion.save();
+    
+    const savedOptions = await Promise.all(
+      options.map(async (option: string) => {
+        const newOption = new Option({
+          question_id: newQuestion._id,
+          option,
+        });
+        return await newOption.save();
+      })
+    );
+
+    newQuestion.options = savedOptions;
+
     const resData = {
       data: newQuestion,
       status: 1,

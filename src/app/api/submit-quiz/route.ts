@@ -1,20 +1,21 @@
 import dbConnect from "@/db/db";
-import CreatedQuiz from "@/db/models/CreatedQuiz";
+import SubmittedQuiz from "@/db/models/SubmittedQuiz";
 
 export async function POST(request: Request) {
   try {
     await dbConnect();
     const body = await request.json();
-    const { name, questionValues } = body;
-    const newCreateQuiz = new CreatedQuiz({
-      name,
-      questionValues,
+    const { participant_name, quiz_id, question_values } = body;
+    const submittedQuiz = new SubmittedQuiz({
+      participant_name,
+      quiz_id,
+      question_values,
     });
-    await newCreateQuiz.save();
+    await submittedQuiz.save();
     const resData = {
-      data: newCreateQuiz,
+      data: submittedQuiz,
       status: 1,
-      message: "Quiz is created",
+      message: "Quiz has been submitted",
     };
 
     return Response.json(resData, { status: 200 });
