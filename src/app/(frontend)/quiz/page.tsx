@@ -5,22 +5,36 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import Questions from "@/components/templates/quiz/Questions";
+import { useRouter } from "next/navigation";
 
 interface FormInputs {
-  name: string;
+  creator_name: string;
+  question_values: {
+    question_id: string;
+    selected_option_id: string;
+  }[];
 }
 
 const Quiz = () => {
-  const methods = useForm<FormInputs>();
+  const methods = useForm<FormInputs>({
+    defaultValues: {
+      question_values: [
+        {
+          question_id: "",
+          selected_option_id: "",
+        },
+      ],
+    },
+  });
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = methods;
-
+  const router = useRouter();
   const [isNameFilled, setIsNameFilled] = useState(false);
   const [questions, setQuestions] = useState<QuizProps[] | []>([]);
-  const [activeQuestion, setActiveQuestion] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
 
   const fetchData = async () => {
     try {
@@ -34,14 +48,30 @@ const Quiz = () => {
     }
   };
 
-  const onSubmit: SubmitHandler<FormInputs> = (data) => {
+  const onSubmit: SubmitHandler<FormInputs> = async (data) => {
     try {
-      if (!data?.name) {
+      if (!isNameFilled) {
+        if (!data?.creator_name) {
+          return;
+        }
+        setIsNameFilled(true);
         return;
       }
-      setIsNameFilled(true);
-      setActiveQuestion((prev) => prev + 1);
-      console.log(data);
+
+      if (currentQuestion < questions.length - 1) {
+        setCurrentQuestion((prev) => prev + 1);
+      } else {
+        const allData = methods.getValues();
+
+        let res = await fetch("/api/create-quiz", {
+          method: "POST",
+          body: JSON.stringify(allData),
+        });
+        let data = await res.json();
+        if (data?.status) {
+          router.push(`/quiz/${data?.data?._id}`);
+        }
+      }
     } catch (err) {
       console.log(err);
     }
@@ -62,8 +92,10 @@ const Quiz = () => {
                   <form onSubmit={handleSubmit(onSubmit)}>
                     {isNameFilled ? (
                       <Questions
-                        question={questions?.[activeQuestion]?.question}
-                        options={questions?.[activeQuestion]?.options}
+                        currentQuestion={currentQuestion}
+                        questionId={questions?.[currentQuestion]?._id}
+                        question={questions?.[currentQuestion]?.question}
+                        options={questions?.[currentQuestion]?.options}
                       />
                     ) : (
                       <div>
@@ -72,13 +104,13 @@ const Quiz = () => {
                           <Input
                             className=""
                             placeholder="Enter your name"
-                            {...register("name", {
+                            {...register("creator_name", {
                               required: "Name is required",
                             })}
                           />
-                          {errors?.name && (
+                          {errors?.creator_name && (
                             <div className="form-error">
-                              {errors?.name?.message}
+                              {errors?.creator_name?.message}
                             </div>
                           )}
                         </div>
@@ -92,7 +124,11 @@ const Quiz = () => {
                         size={"lg"}
                         type="submit"
                       >
-                        Start !
+                        {!isNameFilled
+                          ? "Start!"
+                          : currentQuestion === questions.length - 1
+                          ? "Finish"
+                          : "Next"}
                       </Button>
                     </div>
                   </form>
