@@ -70,3 +70,8 @@ body {
     @apply bg-background text-foreground;
   }
 }
+@layer utilities {
+  .form-error {
+    @apply mt-1 text-sm font-medium text-red-700;
+  }
+}

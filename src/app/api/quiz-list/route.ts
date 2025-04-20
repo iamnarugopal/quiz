@@ -1,67 +1,42 @@
 import dbConnect from "@/db/db";
-import CreatedQuiz from "@/db/models/CreatedQuiz";
 import Option from "@/db/models/Option";
 import Question from "@/db/models/Question";
-import SubmittedQuiz from "@/db/models/SubmittedQuiz";
-import { Types } from "mongoose";
 import { NextRequest } from "next/server";
 
 export async function GET(request: NextRequest) {
   try {
     await dbConnect();
 
-    const question_list = await Question.find();
-    const option_list = await Option.find();
+    const question_list = await Question.find().select("question");
 
-    // const submitted_quiz_data = await SubmittedQuiz.find({
-    //   quiz_id: qid,
-    // })
-    //   .populate("question_values.question_id", "question")
-    //   .populate("question_values.selected_option_id", "option");
+    if (!question_list?.length) {
+      return Response.json(
+        { status: false, message: "Quiz not found" },
+        { status: 400 }
+      );
+    }
 
-    // // ✅ Step 1: Get Total Number of Questions
-    // const total_score = created_quiz_data?.question_values?.length || 0;
+    const templist = await Promise.all(
+      question_list?.map(async (question: any) => {
+        const options = await Option.find(
+          {
+            question_id: question?._id,
+          },
+          {
+            option: 1,
+          }
+        );
 
-    // // ✅ Step 2: Calculate Obtained Score
-    // const templist = submitted_quiz_data.map((submission:any) => {
-    //   let obtained_score = 0;
-
-    //   const updated_question_values = submission.question_values.map(
-    //     (submittedQ: any) => {
-    //       const correctQuestion = created_quiz_data.question_values.find(
-    //         (q: any) =>
-    //           q?.question_id?._id?.toString() ===
-    //           submittedQ?.question_id?._id?.toString()
-    //       );
-
-    //       const is_correct =
-    //         correctQuestion &&
-    //         correctQuestion?.selected_option_id?._id?.toString() ===
-    //           submittedQ?.selected_option_id?._id?.toString();
-
-    //       if (is_correct) obtained_score++;
-
-    //       return {
-    //         ...submittedQ.toObject(),
-    //         is_correct,
-    //         correct_option: correctQuestion?.selected_option_id || null,
-    //       };
-    //     }
-    //   );
-
-    //   return {
-    //     ...submission.toObject(),
-    //     question_values: updated_question_values,
-    //     total_score,
-    //     obtained_score,
-    //   };
-    // });
+        return {
+          ...question.toObject(),
+          options,
+        };
+      })
+    );
 
     const resData = {
       data: {
-        question_list,
-        // created_quiz_data,
-        // submitted_quiz_data: templist,
+        question_list: templist,
       },
       status: true,
       message: "Success",

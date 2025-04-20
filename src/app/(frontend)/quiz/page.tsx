@@ -1,7 +1,56 @@
-import React from "react";
-import Start from "@/components/templates/quiz/Start";
+"use client";
+import React, { useEffect, useState } from "react";
+import Overview from "@/components/templates/quiz/Overview";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import Questions from "@/components/templates/quiz/Questions";
+
+interface FormInputs {
+  name: string;
+}
 
 const Quiz = () => {
+  const methods = useForm<FormInputs>();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = methods;
+
+  const [isNameFilled, setIsNameFilled] = useState(false);
+  const [questions, setQuestions] = useState<QuizProps[] | []>([]);
+  const [activeQuestion, setActiveQuestion] = useState(0);
+
+  const fetchData = async () => {
+    try {
+      let res = await fetch("/api/quiz-list");
+      let data = await res.json();
+      if (data?.status) {
+        setQuestions(data?.data?.question_list);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const onSubmit: SubmitHandler<FormInputs> = (data) => {
+    try {
+      if (!data?.name) {
+        return;
+      }
+      setIsNameFilled(true);
+      setActiveQuestion((prev) => prev + 1);
+      console.log(data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
   return (
     <>
       <section className="py-4">
@@ -9,45 +58,45 @@ const Quiz = () => {
           <div className="">
             <div className="md:w-[550px] lg:w-[600px] mx-auto">
               <div className="bg-white p-3 lg:p-7 shadow rounded-lg">
-                <div>
-                  <h1 className="text-xl sm:text-3xl mb-5 text-center">
-                    🏆Test Your Bond Challenge🏆
-                  </h1>
-                  <div className={`mb-3`}>
-                    <h5 className="text-xl font-bold mb-2">Instructions:</h5>
-                    <ul>
-                      <li className="flex gap-5 ">
-                        <span className="w-3 h-3 bg-blue-600 inline-block rounded-full mt-[6px]"></span>
-                        <p>Enter your name</p>
-                      </li>
-                      <li className="flex gap-5 ">
-                        <span className="w-3 h-3 bg-violet-600 inline-block rounded-full mt-[6px]"></span>
-                        <p>Answer 5 Questions about yourself.</p>
-                      </li>
-                      <li className="flex gap-5 ">
-                        <span className="w-3 h-3 bg-green-600 inline-block rounded-full mt-[6px]"></span>
-                        <p>Your quiz link will be ready.</p>
-                      </li>
-                      <li className="flex gap-5 ">
-                        <span className="w-3 h-3 bg-red-600 inline-block rounded-full mt-[6px]"></span>
-                        <p>Share your quiz link with your friends.</p>
-                      </li>
-                      <li className="flex gap-5 ">
-                        <span className="w-3 h-3 bg-yellow-400 inline-block rounded-full mt-[6px]"></span>
-                        <p>Your friends will try to guess the right answers.</p>
-                      </li>
-                      <li className="flex gap-5 ">
-                        <span className="w-3 h-3 bg-sky-600 inline-block rounded-full mt-[6px]"></span>
-                        <p>
-                          Check the score of your friends at your score board.
-                        </p>
-                      </li>
-                    </ul>
-                  </div>
-                  <div className="">
-                    <Start />
-                  </div>
-                </div>
+                <FormProvider {...methods}>
+                  <form onSubmit={handleSubmit(onSubmit)}>
+                    {isNameFilled ? (
+                      <Questions
+                        question={questions?.[activeQuestion]?.question}
+                        options={questions?.[activeQuestion]?.options}
+                      />
+                    ) : (
+                      <div>
+                        <Overview />
+                        <div>
+                          <Input
+                            className=""
+                            placeholder="Enter your name"
+                            {...register("name", {
+                              required: "Name is required",
+                            })}
+                          />
+                          {errors?.name && (
+                            <div className="form-error">
+                              {errors?.name?.message}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="text-center mt-4">
+                      <Button
+                        className="uppercase text-md px-10"
+                        variant={"destructive"}
+                        size={"lg"}
+                        type="submit"
+                      >
+                        Start !
+                      </Button>
+                    </div>
+                  </form>
+                </FormProvider>
               </div>
             </div>
           </div>

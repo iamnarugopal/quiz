@@ -1,8 +1,7 @@
 import dbConnect from "@/db/db";
 import SubmittedQuiz from "@/db/models/SubmittedQuiz";
 import CreatedQuiz from "@/db/models/CreatedQuiz";
-import { NextRequest, NextResponse } from "next/server";
-import { getScore } from "@/utils/common";
+import { NextRequest } from "next/server";
 import { Types } from "mongoose";
 
 export async function GET(request: NextRequest) {
