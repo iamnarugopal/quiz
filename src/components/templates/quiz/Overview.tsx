@@ -1,6 +1,10 @@
 import React from "react";
 
-const Overview = () => {
+interface OverviewProps {
+  totalQuestion: number;
+}
+
+const Overview: React.FC<OverviewProps> = ({ totalQuestion }) => {
   return (
     <div>
       <h1 className="text-xl sm:text-3xl mb-5 text-center">
@@ -15,7 +19,7 @@ const Overview = () => {
           </li>
           <li className="flex gap-5 ">
             <span className="w-3 h-3 bg-violet-600 inline-block rounded-full mt-[6px]"></span>
-            <p>Answer 5 Questions about yourself.</p>
+            <p>Answer {totalQuestion || 0} Questions about yourself.</p>
           </li>
           <li className="flex gap-5 ">
             <span className="w-3 h-3 bg-green-600 inline-block rounded-full mt-[6px]"></span>

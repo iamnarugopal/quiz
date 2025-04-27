@@ -176,7 +176,7 @@ const QuizPage = () => {
                               totalQuestion={quizData?.totalQuestion}
                             />
                           ) : (
-                            <Overview />
+                            <Overview totalQuestion={questions?.length} />
                           )}
                           <div>
                             <Input
