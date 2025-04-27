@@ -6,14 +6,17 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { getScoreColor } from "@/utils/common";
+import Loader from "@/components/ui/loader";
 
 const QuizResultPage = () => {
   const router = useRouter();
   const params = useParams();
   const [quizData, setQuizData] = useState();
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const fetchData = async () => {
     try {
+      setIsLoaded(false);
       let res = await fetch(`/api/participant-quiz-detail?sid=${params?.qid}`);
       let data = await res.json();
       if (data?.status) {
@@ -22,6 +25,7 @@ const QuizResultPage = () => {
         toast.error("Quiz not found!");
         router.push("/quiz");
       }
+      setIsLoaded(true);
     } catch (err) {
       console.log(err);
     }
@@ -39,18 +43,25 @@ const QuizResultPage = () => {
             <div className="bg-white p-3 lg:p-7 shadow rounded-lg  text-center">
               <h1 className="text-2xl font-semibold mb-3">Result</h1>
               <div>
-                {quizData ? (
-                  <div
-                    className={`font-bold text-5xl ${getScoreColor(
-                      (quizData as any)?.submitted_quiz_data?.obtained_score,
-                      (quizData as any)?.submitted_quiz_data?.total_score
-                    )}`}
-                  >
-                    {(quizData as any)?.submitted_quiz_data?.obtained_score}/
-                    {(quizData as any)?.submitted_quiz_data?.total_score}
-                  </div>
+                {isLoaded ? (
+                  <>
+                    {quizData ? (
+                      <div
+                        className={`font-bold text-5xl ${getScoreColor(
+                          (quizData as any)?.submitted_quiz_data
+                            ?.obtained_score,
+                          (quizData as any)?.submitted_quiz_data?.total_score
+                        )}`}
+                      >
+                        {(quizData as any)?.submitted_quiz_data?.obtained_score}
+                        /{(quizData as any)?.submitted_quiz_data?.total_score}
+                      </div>
+                    ) : (
+                      <div className="font-bold text-5xl">0</div>
+                    )}
+                  </>
                 ) : (
-                  <div className="font-bold text-5xl">0</div>
+                  <Loader />
                 )}
               </div>
             </div>

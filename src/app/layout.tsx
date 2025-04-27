@@ -7,7 +7,7 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
-const WEBURL = process.env.WEBSITE_URL || "https://funquiz.vercel.app";
+const WEBURL = process.env.WEBSITE_URL || "https://narugopal-funquiz.vercel.app/";
 
 export const metadata: Metadata = {
   title: "FunQuiz - Create and Share Fun Quizzes",

@@ -22,6 +22,14 @@ export async function GET(request: NextRequest) {
       .populate("question_values.question_id", "question")
       .populate("question_values.selected_option_id", "option");
 
+    if (!created_quiz_data) {
+      const resData = {
+        status: false,
+        message: "Quiz not found",
+      };
+      return Response.json(resData, { status: 500 });
+    }
+
     const submitted_quiz_data = await SubmittedQuiz.find({
       quiz_id: qid,
     })
