@@ -41,8 +41,8 @@ const Questions: React.FC<QuestionsProps> = ({
 
   return (
     <div className="">
-      <div className="mb-4">
-        <h4 className="text-2xl font-semibold mb-3">{question}</h4>
+      <div className="mb-8">
+        <h4 className="text-2xl font-semibold mb-5">{question}</h4>
 
         <StepsUi activeStep={currentQuestion + 1} totalSteps={totalQuestionCount} />
 
