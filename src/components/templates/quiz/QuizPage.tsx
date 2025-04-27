@@ -8,6 +8,7 @@ import Questions from "@/components/templates/quiz/Questions";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 import ParticipantOverview from "./ParticipantOverview";
+import Loader from "@/components/ui/loader";
 
 interface FormInputs {
   creator_name: string;
@@ -43,6 +44,7 @@ const QuizPage = () => {
     creatorName: "",
     totalQuestion: 0,
   });
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const fetchData = async () => {
     try {
@@ -61,6 +63,7 @@ const QuizPage = () => {
 
   const fetchParticipantData = async () => {
     try {
+      setIsLoaded(false);
       let res = await fetch(`/api/participant-quiz-list?qid=${QID}`);
       let data = await res.json();
       if (data?.status) {
@@ -70,8 +73,9 @@ const QuizPage = () => {
         });
         setQuestions(data?.data?.quiz_data?.question_values);
       } else {
-        throw new Error(data?.message);
+        throw new Error(data?.message || "Something went wrong!");
       }
+      setIsLoaded(true);
     } catch (err) {
       console.log(err);
       toast.error((err as any)?.message || "Something went wrong!");
@@ -141,69 +145,73 @@ const QuizPage = () => {
           <div className="">
             <div className="md:w-[550px] lg:w-[600px] mx-auto">
               <div className="bg-white p-3 lg:p-7 shadow rounded-lg">
-                <FormProvider {...methods}>
-                  <form onSubmit={handleSubmit(onSubmit)}>
-                    {isNameFilled ? (
-                      <Questions
-                        totalQuestionCount={questions?.length}
-                        currentQuestion={currentQuestion}
-                        questionId={
-                          QID
-                            ? (questions as any)?.[currentQuestion]?.question_id
-                                ?._id
-                            : questions?.[currentQuestion]?._id
-                        }
-                        question={
-                          QID
-                            ? (questions as any)?.[currentQuestion]?.question_id
-                                ?.question_for_participant
-                            : questions?.[currentQuestion]?.question
-                        }
-                        options={questions?.[currentQuestion]?.options}
-                      />
-                    ) : (
-                      <div>
-                        {quizData?.creatorName ? (
-                          <ParticipantOverview
-                            creatorName={quizData?.creatorName}
-                            totalQuestion={quizData?.totalQuestion}
-                          />
-                        ) : (
-                          <Overview />
-                        )}
+                {QID && !isLoaded ? (
+                  <Loader />
+                ) : (
+                  <FormProvider {...methods}>
+                    <form onSubmit={handleSubmit(onSubmit)}>
+                      {isNameFilled ? (
+                        <Questions
+                          totalQuestionCount={questions?.length}
+                          currentQuestion={currentQuestion}
+                          questionId={
+                            QID
+                              ? (questions as any)?.[currentQuestion]
+                                  ?.question_id?._id
+                              : questions?.[currentQuestion]?._id
+                          }
+                          question={
+                            QID
+                              ? (questions as any)?.[currentQuestion]
+                                  ?.question_id?.question_for_participant
+                              : questions?.[currentQuestion]?.question
+                          }
+                          options={questions?.[currentQuestion]?.options}
+                        />
+                      ) : (
                         <div>
-                          <Input
-                            className=""
-                            placeholder="Enter your name"
-                            {...register("creator_name", {
-                              required: "Name is required",
-                            })}
-                          />
-                          {errors?.creator_name && (
-                            <div className="form-error">
-                              {errors?.creator_name?.message}
-                            </div>
+                          {quizData?.creatorName ? (
+                            <ParticipantOverview
+                              creatorName={quizData?.creatorName}
+                              totalQuestion={quizData?.totalQuestion}
+                            />
+                          ) : (
+                            <Overview totalQuestion={questions?.length} />
                           )}
+                          <div>
+                            <Input
+                              className=""
+                              placeholder="Enter your name"
+                              {...register("creator_name", {
+                                required: "Name is required",
+                              })}
+                            />
+                            {errors?.creator_name && (
+                              <div className="form-error">
+                                {errors?.creator_name?.message}
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    <div className="text-center mt-4">
-                      <Button
-                        className="uppercase text-md px-10"
-                        variant={"destructive"}
-                        size={"lg"}
-                        type="submit"
-                      >
-                        {!isNameFilled
-                          ? "Start!"
-                          : currentQuestion === questions.length - 1
-                          ? "Finish"
-                          : "Next"}
-                      </Button>
-                    </div>
-                  </form>
-                </FormProvider>
+                      <div className="text-center mt-4">
+                        <Button
+                          className="uppercase text-md px-10"
+                          variant={"destructive"}
+                          size={"lg"}
+                          type="submit"
+                        >
+                          {!isNameFilled
+                            ? "Start!"
+                            : currentQuestion === questions.length - 1
+                            ? "Finish"
+                            : "Next"}
+                        </Button>
+                      </div>
+                    </form>
+                  </FormProvider>
+                )}
               </div>
             </div>
           </div>
