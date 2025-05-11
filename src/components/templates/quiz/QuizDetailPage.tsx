@@ -12,11 +12,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useCopyToClipboard } from "@/hooks/useCopyToClipboard"; // adjust path
-import { FaFacebookF, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+import { FaFacebookF, FaPlus, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import Loader from "@/components/ui/loader";
 import { getScoreColor } from "@/utils/common";
 import dayjs from "dayjs";
+import Link from "next/link";
 
 const QuizDetailPage = () => {
   const router = useRouter();
@@ -52,6 +53,16 @@ const QuizDetailPage = () => {
         router.push("/quiz");
       }
       setIsLoaded(true);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const createNewQuiz = () => {
+    try {
+      localStorage.removeItem("QUIZ_ID");
+      localStorage.removeItem("SUBMITTED_QUIZ_ID");
+      router.push("/quiz");
     } catch (err) {
       console.log(err);
     }
@@ -106,6 +117,25 @@ const QuizDetailPage = () => {
                     </a>
                   </Button>
                 </div>
+              </div>
+
+              <div className={`relative flex items-center mt-5`}>
+                <div className="flex-grow border-t border-gray-300"></div>
+                <span className="flex-shrink mx-4 text-sm text-gray-500 uppercase">
+                  OR
+                </span>
+                <div className="flex-grow border-t border-gray-300"></div>
+              </div>
+
+              <div className="mt-5 text-center">
+                <Button
+                  className="uppercase"
+                  variant={"outline"}
+                  type="button"
+                  onClick={createNewQuiz}
+                >
+                  Create new Quiz
+                </Button>
               </div>
             </div>
 
