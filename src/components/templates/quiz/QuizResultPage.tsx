@@ -31,6 +31,14 @@ const QuizResultPage = () => {
     }
   };
 
+  const reattempt = () => {
+    router.push(`/quiz?qid=${(quizData as any)?.created_quiz_data?._id}`);
+  };
+
+  const createQuiz = () => {
+    router.push("/quiz");
+  };
+
   useEffect(() => {
     fetchData();
   }, []);
@@ -75,13 +83,17 @@ const QuizResultPage = () => {
                 <Button
                   className="uppercase px-10"
                   size={"lg"}
-                  asChild
                   variant={"destructive"}
+                  onClick={createQuiz}
                 >
-                  <Link href="/quiz">Create you quiz</Link>
+                  Create you quiz
                 </Button>
-                <Button className="uppercase px-10" size={"lg"} asChild>
-                  <Link href="/">Go To Home</Link>
+                <Button
+                  className="uppercase px-10"
+                  size={"lg"}
+                  onClick={reattempt}
+                >
+                  Reattempt
                 </Button>
               </div>
             </div>

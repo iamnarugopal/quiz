@@ -48,6 +48,7 @@ const QuizPage = () => {
 
   const fetchData = async () => {
     try {
+      setIsLoaded(false);
       let res = await fetch("/api/quiz-list");
       let data = await res.json();
       if (data?.status) {
@@ -55,9 +56,11 @@ const QuizPage = () => {
       } else {
         throw new Error(data?.message);
       }
+      setIsLoaded(true);
     } catch (err) {
       console.log(err);
       toast.error((err as any)?.message || "Something went wrong!");
+      router.push("/");
     }
   };
 
@@ -111,6 +114,8 @@ const QuizPage = () => {
           let data = await res.json();
           if (data?.status) {
             toast.success(data?.message);
+            localStorage.removeItem("QUIZ_ID");
+            localStorage.setItem("SUBMITTED_QUIZ_ID", data?.data?._id);
             router.push(`/quiz/result/${data?.data?._id}`);
           }
         } else {
@@ -121,6 +126,8 @@ const QuizPage = () => {
           let data = await res.json();
           if (data?.status) {
             toast.success(data?.message);
+            localStorage.removeItem("SUBMITTED_QUIZ_ID");
+            localStorage.setItem("QUIZ_ID", data?.data?._id);
             router.push(`/quiz/${data?.data?._id}`);
           }
         }
@@ -145,7 +152,7 @@ const QuizPage = () => {
           <div className="">
             <div className="md:w-[550px] lg:w-[600px] mx-auto">
               <div className="bg-white p-3 lg:p-7 shadow rounded-lg">
-                {QID && !isLoaded ? (
+                {(QID && !isLoaded) || !isLoaded ? (
                   <Loader />
                 ) : (
                   <FormProvider {...methods}>
